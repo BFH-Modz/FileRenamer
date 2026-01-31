@@ -27,4 +27,13 @@ public static class Rules
         string updated = nameOnly.Replace(find, replace, StringComparison.OrdinalIgnoreCase);
         return $"{updated}{ext}";
     }
+
+    public static string AddNumberPrefix(string fileName, int number, int padding, string separator)
+    {
+        string nameOnly = Path.GetFileNameWithoutExtension(fileName);
+        string ext = Path.GetExtension(fileName);
+
+        string num = number.ToString().PadLeft(padding, '0');
+        return $"{num}{separator}{nameOnly}{ext}";
+    }
 }

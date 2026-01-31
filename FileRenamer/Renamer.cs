@@ -9,8 +9,9 @@ public static class Renamer
     {
         var plans = new List<RenamePlan>();
 
-        // Folder only (non-recursive)
-        var files = Directory.GetFiles(folderPath);
+        // Folder only (non-recursive) + stable ordering
+        var files = Directory.GetFiles(folderPath)
+                             .OrderBy(f => Path.GetFileName(f), StringComparer.OrdinalIgnoreCase);
 
         foreach (var oldFullPath in files)
         {
@@ -31,6 +32,7 @@ public static class Renamer
 
         return plans;
     }
+
 
     public static List<string> ValidatePlan(List<RenamePlan> plans)
     {
